@@ -1877,9 +1877,9 @@ const bindStandardCalculator = (root, locale) => {
         syncDisplay();
         status.post("memoryrecalled");
     };
-    const adjustMemory = (direction) => {
+    const updateMemory = (calculate) => {
         try {
-            memoryValue = ensureFinite((memoryValue === null ? 0 : memoryValue) + direction * currentNumber());
+            memoryValue = ensureFinite(calculate(currentNumber()));
             if (!percentageError) {
                 updateError(error, "");
             }
@@ -1888,6 +1888,8 @@ const bindStandardCalculator = (root, locale) => {
             reportError(exception.message);
         }
     };
+    const storeMemory = () => updateMemory(current => current);
+    const adjustMemory = (direction) => updateMemory(current => (memoryValue ?? 0) + direction * current);
     const actionHandlers = {
         insert: (value) => {
             if (isOperatorCharacter(value)) {
@@ -1912,6 +1914,7 @@ const bindStandardCalculator = (root, locale) => {
             status.post("memorycleared");
         },
         "memory-recall": recallMemory,
+        "memory-store": storeMemory,
         "memory-add": () => adjustMemory(1),
         "memory-subtract": () => adjustMemory(-1),
     };
@@ -1941,12 +1944,24 @@ const bindStandardCalculator = (root, locale) => {
         }
     });
 
+    const shortcuts = new Map([
+        ["c", guardedActions.clear],
+        ["s", guardedActions["memory-store"]],
+        ["r", guardedActions["memory-recall"]],
+    ]);
     input.addEventListener("keydown", (event) => {
-        if (event.defaultPrevented || event.isComposing || event.keyCode === 229 ||
-                event.ctrlKey || event.altKey || event.metaKey || !reconcileInput()) {
+        if (event.defaultPrevented || composing || event.isComposing || event.keyCode === 229 ||
+                event.ctrlKey || event.altKey || event.metaKey) {
             return;
         }
-        if (handleKeyboardKey(event.key)) {
+        const shortcut = shortcuts.get(event.key.toLowerCase());
+        if (shortcut) {
+            // Consume held keys without inserting letters or repeating the action.
+            event.preventDefault();
+            if (!event.repeat) {
+                shortcut();
+            }
+        } else if (reconcileInput() && handleKeyboardKey(event.key)) {
             event.preventDefault();
         }
     });

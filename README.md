@@ -10,6 +10,16 @@ As a site administrator, open **Site administration → Plugins → Install plug
 
 **Basic** evaluates arithmetic in entry order. **Scientific** evaluates expressions with functions such as roots, powers, logarithms and trigonometry. Scientific percentage behavior depends on how the expression is written. [Percentage details](CHANGELOG.md#percentage-behavior)
 
+## Basic memory and keyboard shortcuts
+
+**MS** stores the displayed value and replaces the previous memory value. **MR** recalls it.
+**M+** and **M−** add or subtract the displayed value, starting from zero when memory is empty.
+**MC** clears memory. **C** and **Escape** clear the calculation and keep memory.
+
+With the Basic display focused, press **S** to store, **R** to recall or **C** to clear.
+Uppercase and lowercase letters work. Use **Tab** to move between controls and **Enter** or
+**Space** to activate a focused button. The shortcuts apply only to the focused calculator.
+
 ## Use the calculator in a quiz
 
 1. Add the block to the quiz activity page.

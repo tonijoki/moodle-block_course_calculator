@@ -49,7 +49,8 @@ Moodle Plugin CI runs quality checks, PHPUnit and Behat on Moodle 5.0–5.3. The
 ## Manual release smoke checks
 
 - **Accessibility.** Check visible focus, caret placement, zoom, Tab order and Enter/Space activation in both modes. With a screen reader, check labels, results, errors, DEG/RAD pressed states and history.
-- **Safe Exam Browser.** In a test quiz with blocks enabled, check calculation, error recovery and returning focus to the quiz. Check that keyboard navigation, zoom and clipboard behavior follow the configured restrictions.
+- **Basic memory.** With NVDA or Narrator, focus the display and check the C, S and R instructions. Tab from M− to MS and check its name, visible focus and Enter and Space activation. Store a negative decimal, replace it with a result and check that each action announces the value once. Clear with C and recall with R. Check the empty memory message after MC and the error message when storing invalid text. Repeat in English and Finnish.
+- **Safe Exam Browser.** In a test quiz with blocks enabled, check calculation, error recovery and returning focus to the quiz. Check that keyboard navigation, zoom and clipboard behavior follow the configured restrictions. Type C, S and R in a short-answer field, then use the same keys in the Basic display. Verify that the answer stays intact and that the shortcuts affect only the focused calculator. Repeat with the supported screen reader and check that focus can leave the block in both directions.
 
 The [changelog](../CHANGELOG.md#v200-build-2026121701) records release verification and remaining coverage limits.
 

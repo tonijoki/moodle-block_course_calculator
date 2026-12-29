@@ -407,6 +407,65 @@ Feature: Basic calculator operations use the current visible operand
     And I press the enter key
     Then the Course Calculator display should be "10000000000"
 
+  @memoryshortcuts
+  Scenario: Basic memory shortcuts preserve zero, negative decimals and the display focus
+    When I enter "8sc4r" using the Course Calculator keyboard
+    Then the Course Calculator display should be "8"
+    And the Course Calculator polite status should be "Memory recalled."
+    When I enter "C0SC5R" using the Course Calculator keyboard
+    Then the Course Calculator display should be "0"
+    When I enter "C2-3,5" using the Course Calculator keyboard
+    And I press the enter key
+    And I press the shift s key
+    Then the Course Calculator display should be "-1.5"
+    And the Course Calculator operation should be "2-3.5 ="
+    When I press the escape key
+    And I press the shift r key
+    Then the Course Calculator display should be "-1.5"
+    And the focused element is ".block_course_calculator [data-region='display']" "css_element"
+
+  @memoryshortcuts
+  Scenario: Basic C cancels the pending operation and repeated Equals like the clear button
+    When I enter "6+4c3" using the Course Calculator keyboard
+    And I press the enter key
+    Then the Course Calculator display should be "3"
+    And the Course Calculator operation should be ""
+    When I enter "+5" using the Course Calculator keyboard
+    And I press the enter key
+    And I press the shift c key
+    And I press the enter key
+    Then the Course Calculator display should be "0"
+    And the Course Calculator operation should be ""
+    And the Course Calculator history should contain "= 8"
+
+  @memoryshortcuts
+  Scenario: Basic MS keeps the exact result for further calculations
+    When I enter "1/3" using the Course Calculator keyboard
+    And I press the enter key
+    And I press "MS" in the Course Calculator block
+    And I enter "cr*30000000000" using the Course Calculator keyboard
+    And I press the enter key
+    Then the Course Calculator display should be "10000000000"
+
+  @memoryshortcuts
+  Scenario: An invalid Basic memory store leaves the previous value available
+    When I enter "7s" using the Course Calculator keyboard
+    And I type "1.2.3" in the Course Calculator block
+    And I press "MS" in the Course Calculator block
+    Then the Course Calculator input should be marked invalid with an error message
+    And the Course Calculator display should be "1.2.3"
+    When I press the r key
+    Then the Course Calculator display should be "7"
+    And the "aria-invalid" attribute of ".block_course_calculator input" "css_element" should contain "false"
+
+  @memoryshortcuts
+  Scenario: Modified and composing keys remain available and held shortcuts do not repeat
+    When I enter "7sc4" using the Course Calculator keyboard
+    Then the Course Calculator should only consume unmodified shortcut keys outside composition
+    And the Course Calculator display should be "4"
+    When I press the r key
+    Then the Course Calculator display should be "7"
+
   Scenario: Basic memory arithmetic and recall keep a completed result's precision
     When I enter "1/3" using the Course Calculator keyboard
     And I press the enter key

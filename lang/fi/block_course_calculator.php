@@ -65,7 +65,8 @@ $string['eulersnumber'] = 'Neperin luku';
 $string['exponential'] = 'Eksponenttifunktio';
 $string['exponentnotation'] = 'E, kymmenen potenssi';
 $string['factorial'] = 'Kertoma';
-$string['hintbasic'] = 'Kirjoita luvut ja laskumerkit ja paina Enter. Desimaalierottimeksi käy piste tai pilkku.';
+$string['hintbasic'] = 'Kirjoita luvut ja laskumerkit ja paina Enter. Desimaalierottimeksi käy piste tai pilkku. ' .
+    'Kun kohdistus on näytössä, tyhjennä lasku C:llä, tallenna muistiin S:llä tai palauta muistista R:llä.';
 $string['hintscientific'] = 'Kirjoita laskutoimitus ja paina Enter. Desimaalierottimeksi käy piste tai pilkku. ' .
     'Merkitse kymmenen potenssi E:llä (1E-7).';
 $string['historycleared'] = 'Laskuhistoria tyhjennetty.';
@@ -82,6 +83,8 @@ $string['memoryempty'] = 'Muisti on tyhjä.';
 $string['memoryrecall'] = 'Palauta muistissa oleva luku';
 $string['memoryrecalled'] = 'Muistissa oleva luku palautettu.';
 $string['memoryrecallshort'] = 'MR';
+$string['memorystore'] = 'Tallenna muistiin';
+$string['memorystoreshort'] = 'MS';
 $string['memorysubtract'] = 'Vähennä muistissa olevasta luvusta';
 $string['memorysubtractshort'] = 'M−';
 $string['mode:basic'] = 'Peruslaskin';

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Add Basic MS to replace the stored value while preserving the calculation and result precision.
+- Support C, S and R on the focused Basic display for clearing, storing and recalling. Include the shortcuts in the English and Finnish keyboard instructions.
+- Fit five Basic memory controls on one row when space permits and wrap the controls and instructions in narrow blocks.
+
 ## v2.0.0 (build 2026121701)
 
 - Require Moodle 5.0 and cover Moodle 5.0–5.3 in CI. Moodle 4.x support ends with this release.

@@ -49,6 +49,7 @@ Feature: Course Calculator integrates with Moodle course and quiz pages
     Then the focused element is ".block_course_calculator button[data-action='history-clear']" "css_element"
     And "li" "css_element" should not exist in the ".block_course_calculator ol[data-region='history']" "css_element"
 
+  @memoryshortcuts
   Scenario: Existing calculator instances on the same page operate independently
     Given the following "blocks" exist:
       | blockname         | contextlevel | reference | pagetypepattern | defaultregion | defaultweight |
@@ -68,6 +69,17 @@ Feature: Course Calculator integrates with Moodle course and quiz pages
     And the focused element is ".block_course_calculator ~ .block_course_calculator [data-region='display']" "css_element"
     When I enter "+2" using the Course Calculator keyboard
     And I press the enter key
+    Then the Course Calculator displays should be in order:
+      | 5 |
+      | 6 |
+    When I enter "sc" using the Course Calculator keyboard
+    And I set the focus on the ".block_course_calculator [data-region='display']" "css_element"
+    And I enter "scr" using the Course Calculator keyboard
+    Then the Course Calculator displays should be in order:
+      | 5 |
+      | 0 |
+    When I set the focus on the ".block_course_calculator ~ .block_course_calculator [data-region='display']" "css_element"
+    And I press the r key
     Then the Course Calculator displays should be in order:
       | 5 |
       | 6 |
@@ -117,7 +129,7 @@ Feature: Course Calculator integrates with Moodle course and quiz pages
       | 12.5, Yhteenlasku. |
       | 4, Kertolasku.     |
 
-  @quiz
+  @quiz @memoryshortcuts
   Scenario: A learner can calculate during a quiz attempt without initial focus stealing
     Given the following "activities" exist:
       | activity | course  | name          | idnumber | showblocks |
@@ -128,9 +140,11 @@ Feature: Course Calculator integrates with Moodle course and quiz pages
     And the following "questions" exist:
       | questioncategory | qtype     | name |
       | Test questions   | truefalse | TF1  |
+      | Test questions   | shortanswer | SA1 |
     And quiz "Practice quiz" contains the following questions:
       | question | page |
       | TF1      | 1    |
+      | SA1      | 1    |
     And the following "blocks" exist:
       | blockname         | contextlevel    | reference | pagetypepattern  | defaultregion |
       | course_calculator | Activity module | q1        | mod-quiz-attempt | side-pre      |
@@ -148,6 +162,10 @@ Feature: Course Calculator integrates with Moodle course and quiz pages
     Then the Course Calculator display should be "1"
     And the focused element is ".block_course_calculator button[data-action='evaluate']" "css_element"
     And I should see "The answer is true."
+    When I set the focus on the ".que.shortanswer input[type='text']" "css_element"
+    And I enter "cSrCsR" using the Course Calculator keyboard
+    Then the field with xpath "//div[contains(@class, 'shortanswer')]//input[@type='text']" matches value "cSrCsR"
+    And the Course Calculator display should be "1"
 
   @a11y14
   Scenario: Block regions keep calculator associations and keyboard state separate

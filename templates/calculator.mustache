@@ -73,9 +73,12 @@
 
         <div class="advanced-calculator__panel advanced-calculator__panel--memory" role="group" aria-label="{{#str}}memorycontrols, block_course_calculator{{/str}}">
             <button type="button" class="advanced-calculator__btn advanced-calculator__btn--soft" data-action="memory-clear" aria-label="{{#str}}memoryclearshort, block_course_calculator{{/str}}, {{#str}}memoryclear, block_course_calculator{{/str}}">{{#str}}memoryclearshort, block_course_calculator{{/str}}</button>
-            <button type="button" class="advanced-calculator__btn advanced-calculator__btn--soft" data-action="memory-recall" aria-label="{{#str}}memoryrecallshort, block_course_calculator{{/str}}, {{#str}}memoryrecall, block_course_calculator{{/str}}">{{#str}}memoryrecallshort, block_course_calculator{{/str}}</button>
+            <button type="button" class="advanced-calculator__btn advanced-calculator__btn--soft" data-action="memory-recall"{{#isbasic}} aria-keyshortcuts="R"{{/isbasic}} aria-label="{{#str}}memoryrecallshort, block_course_calculator{{/str}}, {{#str}}memoryrecall, block_course_calculator{{/str}}">{{#str}}memoryrecallshort, block_course_calculator{{/str}}</button>
             <button type="button" class="advanced-calculator__btn advanced-calculator__btn--soft" data-action="memory-add" aria-label="{{#str}}memoryaddshort, block_course_calculator{{/str}}, {{#str}}memoryadd, block_course_calculator{{/str}}">{{#str}}memoryaddshort, block_course_calculator{{/str}}</button>
             <button type="button" class="advanced-calculator__btn advanced-calculator__btn--soft" data-action="memory-subtract" aria-label="{{#str}}memorysubtractshort, block_course_calculator{{/str}}, {{#str}}memorysubtract, block_course_calculator{{/str}}">{{#str}}memorysubtractshort, block_course_calculator{{/str}}</button>
+            {{#isbasic}}
+            <button type="button" class="advanced-calculator__btn advanced-calculator__btn--soft" data-action="memory-store" aria-keyshortcuts="S" aria-label="{{#str}}memorystoreshort, block_course_calculator{{/str}}, {{#str}}memorystore, block_course_calculator{{/str}}">{{#str}}memorystoreshort, block_course_calculator{{/str}}</button>
+            {{/isbasic}}
         </div>
 
         {{#isscientific}}
@@ -114,7 +117,7 @@
         <div class="advanced-calculator__panel" role="group" aria-label="{{#str}}calculatorbuttons, block_course_calculator{{/str}}">
             <button type="button" class="advanced-calculator__btn advanced-calculator__btn--soft" data-action="percent" aria-label="{{#str}}percent, block_course_calculator{{/str}}">%</button>
             <button type="button" class="advanced-calculator__btn advanced-calculator__btn--soft" data-action="clear-entry" aria-label="{{#str}}clearentryshort, block_course_calculator{{/str}}, {{#str}}clearentry, block_course_calculator{{/str}}">{{#str}}clearentryshort, block_course_calculator{{/str}}</button>
-            <button type="button" class="advanced-calculator__btn advanced-calculator__btn--soft" data-action="clear" aria-label="{{#str}}clearallshort, block_course_calculator{{/str}}, {{#str}}clearall, block_course_calculator{{/str}}">{{#str}}clearallshort, block_course_calculator{{/str}}</button>
+            <button type="button" class="advanced-calculator__btn advanced-calculator__btn--soft" data-action="clear"{{#isbasic}} aria-keyshortcuts="C"{{/isbasic}} aria-label="{{#str}}clearallshort, block_course_calculator{{/str}}, {{#str}}clearall, block_course_calculator{{/str}}">{{#str}}clearallshort, block_course_calculator{{/str}}</button>
             <button type="button" class="advanced-calculator__btn advanced-calculator__btn--soft" data-action="backspace" aria-label="{{#str}}backspaceshort, block_course_calculator{{/str}}, {{#str}}backspace, block_course_calculator{{/str}}">{{#str}}backspaceshort, block_course_calculator{{/str}}</button>
 
             <button type="button" class="advanced-calculator__btn advanced-calculator__btn--soft" data-action="unary" data-value="reciprocal" aria-label="{{#str}}reciprocal, block_course_calculator{{/str}}">1/x</button>

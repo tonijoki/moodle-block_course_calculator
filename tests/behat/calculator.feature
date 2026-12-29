@@ -258,6 +258,40 @@ Feature: Use the Course Calculator block
     Then the Course Calculator display should be "220"
     And the Course Calculator operation should be "200+20 ="
 
+  @memoryshortcuts
+  Scenario: Basic MS replaces memory and keeps the pending operation
+    When I press the following buttons in the Course Calculator block:
+      | 9 | MS | C | 7 | + | 2 | MS |
+    Then the Course Calculator display should be "2"
+    And the Course Calculator operation should be "7+"
+    And the Course Calculator polite status should be "Memory: 2"
+    When I press the following buttons in the Course Calculator block:
+      | = | C | MR |
+    Then the Course Calculator display should be "2"
+    And the Course Calculator history should contain "= 9"
+    When I press the following buttons in the Course Calculator block:
+      | C | 5 | M+ | C | 3 | M- | C | MR |
+    Then the Course Calculator display should be "4"
+    When I press the following buttons in the Course Calculator block:
+      | MC | MR |
+    Then the Course Calculator polite status should be "Memory is empty."
+
+  @memoryshortcuts @accessibility
+  Scenario: Basic MS follows M minus in the tab order and supports both activation keys
+    Given I set the focus on the ".block_course_calculator button[data-action='memory-subtract']" "css_element"
+    When I press the tab key
+    Then the focused element is ".block_course_calculator button[data-action='memory-store']" "css_element"
+    And the Course Calculator keyboard focus contrast should meet WCAG AA
+    When I press the enter key
+    Then the Course Calculator polite status should be "Memory: 0"
+    And the focused element is ".block_course_calculator button[data-action='memory-store']" "css_element"
+    When I press the space key
+    Then the Course Calculator polite status should be "Memory: 0"
+    And the focused element is ".block_course_calculator button[data-action='memory-store']" "css_element"
+    When I press the tab key
+    Then the focused element is ".block_course_calculator button[data-action='percent']" "css_element"
+    And the ".advanced-calculator" "css_element" should meet accessibility standards
+
   Scenario: Basic mode memory recall returns the stored value
     When I press the following buttons in the Course Calculator block:
       | 5 | M+ | C | MR |

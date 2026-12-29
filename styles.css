@@ -262,6 +262,16 @@
     gap: var(--calc-key-gap);
 }
 
+.block_course_calculator .advanced-calculator[data-mode="basic"] .advanced-calculator__panel--memory {
+    /* Keep all five controls together when their labels fit, including at larger text sizes. */
+    font-size: 0.9rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(2.5em, calc((100% - 4 * var(--calc-key-gap)) / 5))), 1fr));
+}
+
+.block_course_calculator .advanced-calculator[data-mode="basic"] .advanced-calculator__panel--memory .advanced-calculator__btn {
+    padding-inline: 0.1rem;
+}
+
 .block_course_calculator .advanced-calculator__btn {
     border: 1px solid var(--calc-control-border);
     border-radius: 0.7rem;
@@ -306,6 +316,10 @@
 
 .block_course_calculator .advanced-calculator__btn--soft {
     background: var(--calc-panel-strong);
+}
+
+.block_course_calculator .advanced-calculator[data-mode="basic"] .advanced-calculator__hint {
+    overflow-wrap: anywhere;
 }
 
 .block_course_calculator .advanced-calculator__hint {

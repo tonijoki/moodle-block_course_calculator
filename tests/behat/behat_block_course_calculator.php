@@ -146,6 +146,11 @@ class behat_block_course_calculator extends behat_base {
                 'css',
                 '.block_course_calculator .advanced-calculator button[data-action="memory-recall"]'
             );
+        } else if ($label === 'MS') {
+            $button = $this->find(
+                'css',
+                '.block_course_calculator .advanced-calculator button[data-action="memory-store"]'
+            );
         } else if ($label === 'M+') {
             $button = $this->find(
                 'css',
@@ -237,6 +242,37 @@ class behat_block_course_calculator extends behat_base {
         $session = $this->getSession();
         self::require_javascript_in_session($session);
         self::type_keys($session, array_map(static fn(string $key): string => $numpad[$key] ?? $key, str_split($keys)));
+    }
+
+    /**
+     * Check cancellation without triggering browser navigation, saving or clipboard shortcuts.
+     *
+     * @Then /^the Course Calculator should only consume unmodified shortcut keys outside composition$/
+     */
+    public function the_course_calculator_should_respect_keyboard_modifiers(): void {
+        $this->getSession()->executeScript(<<<'JS'
+const input = document.activeElement;
+const press = (key, options = {}) => !input.dispatchEvent(new KeyboardEvent('keydown', {
+    key, bubbles: true, cancelable: true, ...options,
+}));
+for (const key of ['c', 's', 'r']) {
+    for (const options of [{ctrlKey: true}, {altKey: true}, {metaKey: true}, {ctrlKey: true, altKey: true},
+        {isComposing: true}, {keyCode: 229}]) {
+        if (press(key, options)) {
+            throw new Error('Unexpected cancellation of ' + key + ' with ' + JSON.stringify(options));
+        }
+    }
+    input.dispatchEvent(new CompositionEvent('compositionstart'));
+    const cancelled = press(key);
+    input.dispatchEvent(new CompositionEvent('compositionend'));
+    if (cancelled || !press(key, {repeat: true})) {
+        throw new Error('Unexpected composition or repeat handling for ' + key);
+    }
+}
+if (press('x')) {
+    throw new Error('The calculator swallowed an unrelated key');
+}
+JS);
     }
 
     /**
