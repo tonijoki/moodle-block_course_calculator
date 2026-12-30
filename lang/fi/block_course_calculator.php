@@ -68,7 +68,8 @@ $string['factorial'] = 'Kertoma';
 $string['hintbasic'] = 'Kirjoita luvut ja laskumerkit ja paina Enter. Desimaalierottimeksi käy piste tai pilkku. ' .
     'Kun kohdistus on näytössä, tyhjennä lasku C:llä, tallenna muistiin S:llä tai palauta muistista R:llä.';
 $string['hintscientific'] = 'Kirjoita laskutoimitus ja paina Enter. Desimaalierottimeksi käy piste tai pilkku. ' .
-    'Merkitse kymmenen potenssi E:llä (1E-7).';
+    'Merkitse kymmenen potenssi E:llä (1E-7). ' .
+    'Esc tyhjentää laskun. Siirry sarkaimella MS- tai MR-painikkeeseen. Paina Enter tai välilyönti.';
 $string['historycleared'] = 'Laskuhistoria tyhjennetty.';
 $string['historytitle'] = 'Laskuhistoria';
 $string['inputlabel'] = 'Laskutoimitus';

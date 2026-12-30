@@ -34,7 +34,8 @@ final class calculator_display_test extends \basic_testcase {
             'basic' => 'Type numbers and operators, then press Enter. Use a dot or comma for decimals. ' .
                 'With the display focused, press C to clear, S to store or R to recall.',
             'scientific' => 'Type an expression and press Enter. Use a dot or comma for decimals ' .
-                'and E for powers of ten (1E-7).',
+                'and E for powers of ten (1E-7). ' .
+                'Press Esc to clear. Use Tab to reach MS (store) or MR (recall), then press Enter or Space.',
         ], ['DEG' => 'DEG, Degrees', 'RAD' => 'RAD, Radians']);
     }
 
@@ -46,7 +47,8 @@ final class calculator_display_test extends \basic_testcase {
             'basic' => 'Kirjoita luvut ja laskumerkit ja paina Enter. Desimaalierottimeksi käy piste tai pilkku. ' .
                 'Kun kohdistus on näytössä, tyhjennä lasku C:llä, tallenna muistiin S:llä tai palauta muistista R:llä.',
             'scientific' => 'Kirjoita laskutoimitus ja paina Enter. Desimaalierottimeksi käy piste tai pilkku. ' .
-                'Merkitse kymmenen potenssi E:llä (1E-7).',
+                'Merkitse kymmenen potenssi E:llä (1E-7). ' .
+                'Esc tyhjentää laskun. Siirry sarkaimella MS- tai MR-painikkeeseen. Paina Enter tai välilyönti.',
         ], ['DEG' => 'DEG, Asteet', 'RAD' => 'RAD, Radiaanit']);
     }
 
@@ -147,17 +149,17 @@ final class calculator_display_test extends \basic_testcase {
             $this->assertFalse($history->hasAttribute('aria-live'));
 
             $memory = $xpath->query("//*[@id='{$id}']//button[starts-with(@data-action, 'memory-')]");
-            $this->assertCount($mode === 'basic' ? 5 : 4, $memory);
+            $this->assertCount(5, $memory);
             $actions = ['memory-clear', 'memory-recall', 'memory-add', 'memory-subtract', 'memory-store'];
             foreach ($memory as $index => $button) {
                 $this->assertSame($actions[$index], $button->getAttribute('data-action'));
             }
             $shortcuts = $xpath->query("//*[@id='{$id}']//button[@aria-keyshortcuts]");
             $this->assertCount($mode === 'basic' ? 3 : 0, $shortcuts);
+            $store = $memory->item(4);
+            $this->assertSame('MS', trim($store->textContent));
+            $this->assertSame('MS, ' . $string['memorystore'], $store->getAttribute('aria-label'));
             if ($mode === 'basic') {
-                $store = $memory->item(4);
-                $this->assertSame('MS', trim($store->textContent));
-                $this->assertSame('MS, ' . $string['memorystore'], $store->getAttribute('aria-label'));
                 foreach (['clear' => 'C', 'memory-store' => 'S', 'memory-recall' => 'R'] as $action => $key) {
                     $button = $xpath->query("//*[@id='{$id}']//button[@data-action='{$action}']")->item(0);
                     $this->assertSame($key, $button->getAttribute('aria-keyshortcuts'));

@@ -113,6 +113,7 @@ Feature: Calculator results remain usable at numeric boundaries
     And "MR, Recall memory" "button" should exist in the "Course Calculator" "block"
     And "M+, Add to memory" "button" should exist in the "Course Calculator" "block"
     And "M-, Subtract from memory" "button" should exist in the "Course Calculator" "block"
+    And "MS, Store in memory" "button" should exist in the "Course Calculator" "block"
     And "sqrt, Square root" "button" should exist in the "Course Calculator" "block"
 
     Examples:

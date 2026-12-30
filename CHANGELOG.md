@@ -2,9 +2,9 @@
 
 ## Unreleased
 
-- Add Basic MS to replace the stored value while preserving the calculation and result precision.
+- Add MS in both modes to replace the stored value while preserving the calculation and result precision. Scientific MS evaluates complete drafts in the selected angle unit and keeps memory on errors.
 - Support C, S and R on the focused Basic display for clearing, storing and recalling. Include the shortcuts in the English and Finnish keyboard instructions.
-- Fit five Basic memory controls on one row when space permits and wrap the controls and instructions in narrow blocks.
+- Fit five memory controls on one row when space permits and wrap the controls and instructions in narrow blocks. Document Esc and keyboard access to memory in Scientific mode.
 
 ## v2.0.0 (build 2026121701)
 

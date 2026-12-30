@@ -30,6 +30,7 @@ Feature: Scientific functions start at the expected operand
 
     Examples:
       | function   | result |
+      | cos(0)     | 1      |
       | sqrt(81)   | 9      |
       | sin(30)    | 0.5    |
       | exp(0)     | 1      |

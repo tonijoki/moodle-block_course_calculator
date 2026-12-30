@@ -67,7 +67,8 @@ $string['exponentnotation'] = 'E, power of ten';
 $string['factorial'] = 'Factorial';
 $string['hintbasic'] = 'Type numbers and operators, then press Enter. Use a dot or comma for decimals. ' .
     'With the display focused, press C to clear, S to store or R to recall.';
-$string['hintscientific'] = 'Type an expression and press Enter. Use a dot or comma for decimals and E for powers of ten (1E-7).';
+$string['hintscientific'] = 'Type an expression and press Enter. Use a dot or comma for decimals and E for powers of ten (1E-7). ' .
+    'Press Esc to clear. Use Tab to reach MS (store) or MR (recall), then press Enter or Space.';
 $string['historycleared'] = 'History cleared.';
 $string['historytitle'] = 'History';
 $string['inputlabel'] = 'Calculation';

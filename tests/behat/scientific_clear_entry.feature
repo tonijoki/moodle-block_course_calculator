@@ -250,7 +250,7 @@ Feature: Scientific Clear Entry clears the complete numeric entry
     Then the Course Calculator display should be "7"
     And "li" "css_element" should not exist in the ".block_course_calculator ol[data-region='history']" "css_element"
 
-  @func09
+  @func09 @scientificmemory
   Scenario: Scientific Memory Recall on a fresh calculator uses only its own memory
     Given the following "blocks" exist:
       | blockname         | contextlevel | reference | pagetypepattern | defaultregion | defaultweight | configdata                                                                         |
@@ -263,7 +263,7 @@ Feature: Scientific Clear Entry clears the complete numeric entry
       | 0 |
     And the focused element is ".block_course_calculator ~ .block_course_calculator button[data-action='memory-recall']" "css_element"
     When I type "1.25" in the Course Calculator block
-    And I press "M+" in the Course Calculator block
+    And I press "MS" in the Course Calculator block
     And I press "C" in the Course Calculator block
     And I click on ".block_course_calculator ~ .block_course_calculator button[data-action='memory-recall']" "css_element"
     Then the Course Calculator displays should be in order:
@@ -273,3 +273,13 @@ Feature: Scientific Clear Entry clears the complete numeric entry
     Then the Course Calculator displays should be in order:
       | 1.25 |
       | 0    |
+    When I press "C" in the Course Calculator block
+    And I set the focus on the ".block_course_calculator ~ .block_course_calculator input" "css_element"
+    And I enter "4" using the Course Calculator keyboard
+    And I click on ".block_course_calculator ~ .block_course_calculator button[data-action='memory-store']" "css_element"
+    And I press the escape key
+    And I click on ".block_course_calculator ~ .block_course_calculator button[data-action='memory-recall']" "css_element"
+    And I press "MR" in the Course Calculator block
+    Then the Course Calculator displays should be in order:
+      | 1.25 |
+      | 4    |

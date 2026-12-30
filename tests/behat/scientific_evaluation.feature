@@ -14,6 +14,79 @@ Feature: Scientific evaluation requires valid expressions and finite literals
     And I am on the "Calculator course" course page logged in as admin
     And the Course Calculator block mode is "scientific"
 
+  @scientificmemory
+  Scenario: Scientific MS replaces memory with a draft evaluated in the selected angle mode
+    When I type "9" in the Course Calculator block
+    And I press "MS" in the Course Calculator block
+    And I type "cos(0)" in the Course Calculator block
+    And I press "MS" in the Course Calculator block
+    Then the Course Calculator polite status should be "Memory: 1"
+    When I press "RAD" in the Course Calculator block
+    And I type "sin(pi/2)" in the Course Calculator block
+    And I press "MS" in the Course Calculator block
+    Then the Course Calculator display should be "sin(pi/2)"
+    And the Course Calculator polite status should be "Memory: 1"
+    And "li" "css_element" should not exist in the ".block_course_calculator ol[data-region='history']" "css_element"
+    When I press the escape key
+    And I enter "sqrt(" using the Course Calculator keyboard
+    And I press "MR" in the Course Calculator block
+    And I enter ")+2" using the Course Calculator keyboard
+    And I press the enter key
+    Then the Course Calculator display should be "3"
+    When I press the following buttons in the Course Calculator block:
+      | M+ | C | 2 | M- | C | MR |
+    Then the Course Calculator display should be "2"
+    When I press the following buttons in the Course Calculator block:
+      | MC | MR |
+    Then the Course Calculator polite status should be "Memory is empty."
+
+  @scientificmemory
+  Scenario: Scientific MS preserves the full precision of a completed result
+    When I set the focus on the ".block_course_calculator [data-region='display']" "css_element"
+    And I enter "1/3" using the Course Calculator keyboard
+    And I press the enter key
+    And I press "MS" in the Course Calculator block
+    Then the Course Calculator display should be "0.3333333333"
+    And the Course Calculator operation should be "1/3 ="
+    When I press "C" in the Course Calculator block
+    And I enter "3*(" using the Course Calculator keyboard
+    And I press "MR" in the Course Calculator block
+    Then the Course Calculator display should be "3*(0.3333333333333333"
+    When I enter ")*10000000000" using the Course Calculator keyboard
+    And I press the enter key
+    Then the Course Calculator display should be "10000000000"
+
+  @scientificmemory
+  Scenario: Scientific MS stores a negative decimal in scientific notation
+    When I type "-2,5E-7" in the Course Calculator block
+    And I press "MS" in the Course Calculator block
+    And I press "C" in the Course Calculator block
+    And I press "MR" in the Course Calculator block
+    Then the Course Calculator display should be "-2.5E-7"
+    When I enter "*10000000" using the Course Calculator keyboard
+    And I press the enter key
+    Then the Course Calculator display should be "-2.5"
+
+  @scientificmemory
+  Scenario: Scientific MS rejects edited and incomplete expressions without losing memory
+    When I set the focus on the ".block_course_calculator [data-region='display']" "css_element"
+    And I enter "8" using the Course Calculator keyboard
+    And I press "MS" in the Course Calculator block
+    And I enter "+1" using the Course Calculator keyboard
+    And I press the enter key
+    And I enter "sqrt(" using the Course Calculator keyboard
+    And I press "MS" in the Course Calculator block
+    Then the Course Calculator input should be marked invalid with an error message
+    And the Course Calculator display should be "sqrt("
+    When I type "1/0" in the Course Calculator block
+    And I press "MS" in the Course Calculator block
+    Then the Course Calculator input should be marked invalid with an error message
+    And the Course Calculator display should be "1/0"
+    When I press the escape key
+    And I press "MR" in the Course Calculator block
+    Then the Course Calculator display should be "8"
+    And I should see "1" node occurrences of type "li" in the ".block_course_calculator ol[data-region='history']" "css_element"
+
   Scenario Outline: Scientific evaluation rejects misplaced operands and operators
     Given I type "<expression>" in the Course Calculator block
     And I record Course Calculator status messages

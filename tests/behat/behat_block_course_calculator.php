@@ -501,16 +501,12 @@ JS);
      * @param \Behat\Gherkin\Node\TableNode $table Expected messages, with an empty row for silence
      */
     public function the_recorded_course_calculator_status_messages_should_be(\Behat\Gherkin\Node\TableNode $table): void {
-        $session = $this->getSession();
-        // Schedule the barrier after the actions and after the live-region timers' delay.
-        $session->executeScript(
-            'window.courseCalculatorStatusSettled = false;' .
-            'setTimeout(() => { window.courseCalculatorStatusSettled = true; }, 150);'
-        );
-        if (!$session->wait(3000, 'window.courseCalculatorStatusSettled')) {
-            throw new \Exception('The calculator status observation did not finish.');
-        }
-        $actual = json_decode($session->evaluateScript('JSON.stringify(window.courseCalculatorStatusMessages)'), true);
+        // Return the observed messages in the same browser task that completes the observation window.
+        $webdriver = $this->getSession()->getDriver()->getWebDriver();
+        $actual = $webdriver->executeAsyncScript(<<<'JS'
+const done = arguments[arguments.length - 1];
+setTimeout(() => done(window.courseCalculatorStatusMessages), 150);
+JS);
         $messages = array_column($table->getRows(), 0);
         $expected = array_values(array_filter($messages, static fn(string $message): bool => $message !== ''));
         if ($actual !== $expected) {

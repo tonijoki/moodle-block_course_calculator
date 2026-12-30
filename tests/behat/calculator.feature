@@ -162,6 +162,26 @@ Feature: Use the Course Calculator block
     When I type "8"
     Then the Course Calculator display should be "1 982"
 
+  @scientificmemory @accessibility
+  Scenario: Scientific MS accepts keyboard activation between M minus and the angle controls
+    Given the Course Calculator block mode is "scientific"
+    When I set the focus on the ".block_course_calculator [data-region='display']" "css_element"
+    And I enter "sin(30)" using the Course Calculator keyboard
+    And I set the focus on the ".block_course_calculator button[data-action='memory-subtract']" "css_element"
+    And I press the tab key
+    Then the focused element is ".block_course_calculator button[data-action='memory-store']" "css_element"
+    And the Course Calculator keyboard focus contrast should meet WCAG AA in scientific mode
+    When I press the enter key
+    Then the Course Calculator polite status should be "Memory: 0.5"
+    And the Course Calculator display should be "sin(30)"
+    And the focused element is ".block_course_calculator button[data-action='memory-store']" "css_element"
+    When I press the space key
+    Then the Course Calculator polite status should be "Memory: 0.5"
+    And the focused element is ".block_course_calculator button[data-action='memory-store']" "css_element"
+    When I press the tab key
+    Then the focused element is ".block_course_calculator button[data-value='DEG']" "css_element"
+    And the ".advanced-calculator" "css_element" should meet accessibility standards
+
   Scenario: Scientific angle, memory and history buttons retain keyboard focus
     Given the Course Calculator block mode is "scientific"
     When I set the focus on the ".block_course_calculator [data-region='display']" "css_element"

@@ -906,6 +906,36 @@ const clearHistory = (historyNode, historyItems) => {
     renderHistory(historyNode, historyItems);
 };
 
+const createMemoryActions = ({locale, status, readValue, recall, onSuccess, onError}) => {
+    let memoryValue = null;
+    const updateMemory = (calculate) => {
+        try {
+            memoryValue = ensureFinite(calculate(readValue()));
+            onSuccess();
+            status.post("memoryannouncement", formatResult(memoryValue, locale, true));
+        } catch (exception) {
+            onError(exception.message);
+        }
+    };
+    return {
+        "memory-clear": () => {
+            memoryValue = null;
+            status.post("memorycleared");
+        },
+        "memory-recall": () => {
+            if (memoryValue === null) {
+                status.post("memoryempty");
+                return;
+            }
+            recall(memoryValue);
+            status.post("memoryrecalled");
+        },
+        "memory-add": () => updateMemory(current => (memoryValue ?? 0) + current),
+        "memory-subtract": () => updateMemory(current => (memoryValue ?? 0) - current),
+        "memory-store": () => updateMemory(current => current),
+    };
+};
+
 const bindScientificCalculator = (root, locale) => {
     const input = root.querySelector('[data-region="display"]');
     const operation = root.querySelector('[data-region="operation"]');
@@ -914,7 +944,6 @@ const bindScientificCalculator = (root, locale) => {
     const historyNode = root.querySelector('[data-region="history"]');
     const toggles = root.querySelectorAll('[data-action="angle-mode"]');
     let angleMode = "DEG";
-    let memoryValue = null;
     let historyItems = [];
     const state = {completedValue: null, expression: "0", placeholderZero: true};
     let lastDisplayValue = input.value;
@@ -1227,24 +1256,7 @@ const bindScientificCalculator = (root, locale) => {
             insertEntry(value);
         }
     };
-    const adjustMemory = (direction) => {
-        try {
-            const current = state.completedValue ??
-                evaluateExpression(scientificExpressionForCalculation(state.expression), angleMode);
-            memoryValue = ensureFinite((memoryValue === null ? 0 : memoryValue) + (direction * current));
-            if (errorFromMemory) {
-                setError(percentageError);
-            }
-            status.post("memoryannouncement", formatResult(memoryValue, locale, true));
-        } catch (exception) {
-            setError(messages[exception.message] || messages.errorinvalidexpression || "Error", true);
-        }
-    };
-    const recallMemory = () => {
-        if (memoryValue === null) {
-            status.post("memoryempty");
-            return;
-        }
+    const recallMemory = (memoryValue) => {
         const exact = localizeCanonicalNumber(roundTripNumber(memoryValue), locale, false);
         const replace = state.completedValue !== null || state.placeholderZero;
         let text = exact;
@@ -1264,8 +1276,20 @@ const bindScientificCalculator = (root, locale) => {
             }
         }
         insertAtCursor(text, replace);
-        status.post("memoryrecalled");
     };
+    const memoryActions = createMemoryActions({
+        locale,
+        status,
+        recall: recallMemory,
+        readValue: () => state.completedValue ??
+            evaluateExpression(scientificExpressionForCalculation(state.expression), angleMode),
+        onSuccess: () => {
+            if (errorFromMemory) {
+                setError(percentageError);
+            }
+        },
+        onError: key => setError(messages[key] || messages.errorinvalidexpression || "Error", true),
+    });
     const setAngleMode = (value) => {
         angleMode = value;
         toggles.forEach((toggle) => {
@@ -1295,13 +1319,7 @@ const bindScientificCalculator = (root, locale) => {
             applyPercent();
         },
         evaluate: runEvaluation,
-        "memory-clear": () => {
-            memoryValue = null;
-            status.post("memorycleared");
-        },
-        "memory-add": () => adjustMemory(1),
-        "memory-subtract": () => adjustMemory(-1),
-        "memory-recall": recallMemory,
+        ...memoryActions,
         "angle-mode": setAngleMode,
     };
 
@@ -1380,8 +1398,7 @@ const bindScientificCalculator = (root, locale) => {
         }
         if (event.key === "Escape") {
             event.preventDefault();
-            operation.textContent = "";
-            resetExpression();
+            actionHandlers.clear();
         }
     });
 
@@ -1420,7 +1437,6 @@ const bindStandardCalculator = (root, locale) => {
     const status = createStatusAnnouncer(root.querySelector('[data-region="announcement"]'));
     const historyNode = root.querySelector('[data-region="history"]');
     let historyItems = [];
-    let memoryValue = null;
 
     const state = {
         accumulator: null,
@@ -1868,28 +1884,22 @@ const bindStandardCalculator = (root, locale) => {
         }
         return false;
     };
-    const recallMemory = () => {
-        if (memoryValue === null) {
-            status.post("memoryempty");
-            return;
-        }
+    const recallMemory = (memoryValue) => {
         adoptOperand(numberToString(memoryValue), true, memoryValue);
         syncDisplay();
-        status.post("memoryrecalled");
     };
-    const updateMemory = (calculate) => {
-        try {
-            memoryValue = ensureFinite(calculate(currentNumber()));
+    const memoryActions = createMemoryActions({
+        locale,
+        status,
+        recall: recallMemory,
+        readValue: currentNumber,
+        onSuccess: () => {
             if (!percentageError) {
                 updateError(error, "");
             }
-            status.post("memoryannouncement", formatResult(memoryValue, locale, true));
-        } catch (exception) {
-            reportError(exception.message);
-        }
-    };
-    const storeMemory = () => updateMemory(current => current);
-    const adjustMemory = (direction) => updateMemory(current => (memoryValue ?? 0) + direction * current);
+        },
+        onError: reportError,
+    });
     const actionHandlers = {
         insert: (value) => {
             if (isOperatorCharacter(value)) {
@@ -1909,14 +1919,7 @@ const bindStandardCalculator = (root, locale) => {
         backspace: () => deleteAtCursor("backward"),
         sign: toggleDisplaySign,
         unary: applyUnaryOperation,
-        "memory-clear": () => {
-            memoryValue = null;
-            status.post("memorycleared");
-        },
-        "memory-recall": recallMemory,
-        "memory-store": storeMemory,
-        "memory-add": () => adjustMemory(1),
-        "memory-subtract": () => adjustMemory(-1),
+        ...memoryActions,
     };
 
     const guardedActions = Object.fromEntries(Object.entries(actionHandlers).map(([action, handler]) => [action, (value) => {
