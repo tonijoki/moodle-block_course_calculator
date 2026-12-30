@@ -53,7 +53,7 @@ Moodle Plugin CI runs quality checks, PHPUnit and Behat on Moodle 5.0–5.3. The
 - **Scientific memory.** With the display focused, type `cos(0)`, `sin(30)` and `sqrt(81)` and check that all letters enter the expression. Tab from M− to MS and check the name, focus and single announcement on activation. Press Esc, type `sqrt(`, recall with MR and finish the expression. Check that an incomplete draft reports an error and leaves memory intact.
 - **Safe Exam Browser.** In a test quiz with blocks enabled, check calculation, error recovery and returning focus to the quiz. Check that keyboard navigation, zoom and clipboard behavior follow the configured restrictions. Type C, S and R in a short-answer field, then use the same keys in the Basic display. Verify that the answer stays intact and that the shortcuts affect only the focused calculator. Repeat with the supported screen reader and check that focus can leave the block in both directions.
 
-The [changelog](../CHANGELOG.md#v200-build-2026121701) records release verification and remaining coverage limits.
+The [changelog](../CHANGELOG.md#v210-build-2026123001) records release verification and remaining coverage limits.
 
 ## Future Scientific calculator improvements
 

@@ -2,7 +2,7 @@
 
 Course Calculator adds a Basic or Scientific calculator to a Moodle course or activity page. Learners can calculate with the keyboard or mouse, store and recall values, and review the last five calculations.
 
-Course Calculator **v2.0.0**, build `2026121701`, supports Moodle **5.0–5.3**. Moodle 4.x sites can use the earlier v1.0.8 release where compatible, or upgrade Moodle before installing v2.0.0.
+Course Calculator **v2.1.0**, build `2026123001`, supports Moodle **5.0–5.3**. Moodle 4.x sites can use the earlier v1.0.8 release where compatible, or upgrade Moodle before installing v2.1.0.
 
 ## Install and configure
 
@@ -49,6 +49,6 @@ decimal separator.
 
 ## Verification
 
-Hosted CI passed on Moodle 5.0–5.3. All seven manual functional checks passed, along with Windows 11 Narrator and functional SEB smoke checks. Scientific digit-entry speech and announcement verbosity remain follow-up items. Combined SEB and screen-reader testing remains unverified. Extended assistive-technology and physical-device testing are deferred. [Hosted CI results](https://github.com/tonijoki/moodle-block_course_calculator/actions/runs/50138973582)
+Local tests for v2.1.0 covered Moodle 5.1.8, 5.2.6 and 5.3.2. See the [release notes](CHANGELOG.md#v210-build-2026123001) for the results and the [manual checks](docs/development.md#manual-release-smoke-checks) for screen readers and Safe Exam Browser.
 
 [Changelog](CHANGELOG.md) · [Development and testing](docs/development.md) · [GNU GPL v3 or later](LICENSE)

@@ -1,10 +1,12 @@
 # Changelog
 
-## Unreleased
+## v2.1.0 (build 2026123001)
 
 - Add MS in both modes to replace the stored value while preserving the calculation and result precision. Scientific MS evaluates complete drafts in the selected angle unit and keeps memory on errors.
 - Support C, S and R on the focused Basic display for clearing, storing and recalling. Include the shortcuts in the English and Finnish keyboard instructions.
 - Fit five memory controls on one row when space permits and wrap the controls and instructions in narrow blocks. Document Esc and keyboard access to memory in Scientific mode.
+
+Local tests on Moodle 5.1.8, 5.2.6 and 5.3.2 passed all 200 PHPUnit assertions and 591 Behat scenarios per version. A focus contrast check on Moodle 5.3.2 passed on retry after a timeout waiting for a color transition. Browser checks used Chrome for Testing with PostgreSQL 17.
 
 ## v2.0.0 (build 2026121701)
 
